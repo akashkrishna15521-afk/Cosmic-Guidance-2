@@ -88,19 +88,37 @@ render_divider(
 col_c, col_d = st.columns(2)
 with col_c:
     dob = st.date_input(
-        "Date of birth",
-        value=None,
-        min_value=date(1920, 1, 1),
-        max_value=date.today(),
-        key="dob",
+try:
+    from streamlit_searchbox import st_searchbox
+    SEARCHBOX_AVAILABLE = True
+except ImportError:
+    SEARCHBOX_AVAILABLE = False
+
+selected_location = None
+
+if SEARCHBOX_AVAILABLE:
+    selected_location = st_searchbox(
+        search_locations,
+        placeholder="Start typing a city, town, or hospital name…",
+        label="Birth location",
+        key="birth_location_searchbox",
+        clear_on_submit=False
     )
-with col_d:
-    birth_time = st.time_input(
-        "Exact birth time",
-        value=None,
-        key="birth_time",
-        help="Check your birth certificate if possible — even 15 minutes can shift a chart.",
-    )
+else:
+    
+    selected_location = st.text_input("Birth location", key="birth_location_fallback")
+
+if selected_location:
+    if isinstance(selected_location, tuple):
+        lat, lon, display_name = selected_location
+        st.session_state["_resolved_location"] = {
+            "label": display_name, "lat": lat, "lon": lon
+        }
+    else:
+        st.session_state["_resolved_location"] = {
+            "label": selected_location, "lat": None, "lon": None
+        }
+        
 
 st.caption("Not certain of the exact time? Enter your best estimate and mention it in the notes below.")
 
