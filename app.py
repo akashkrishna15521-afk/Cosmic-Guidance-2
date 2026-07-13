@@ -46,19 +46,18 @@ CONSULTATION_TYPES = [
 # ---------------------------------------------------------------------------
 # Hero
 # ---------------------------------------------------------------------------
-st.markdown(
+st.markdown(st.markdown(
     f"""
     <div class="cg-hero">
         {ZODIAC_WHEEL_SVG}
         <div class="cg-eyebrow">Cosmic Guidance</div>
         <h1>Your Chart Deserves a Careful Reading</h1>
-        <p>Share the details of your birth, and we'll set aside time to read
-        what the sky was doing when you arrived. No rush, no guesswork —
-        just a considered conversation about what you're carrying and where
-        you're headed.</p>
+        <p>Share the details of your birth, and we'll set aside time to read what the sky was doing when you arrived. No rush, no guesswork - just a considered conversation about what you're carrying and where you're headed.</p>
     </div>
-    """,
-    unsafe_allow_html=True,
+    """, 
+    unsafe_allow_html=True
+)
+    
 )
 
 
