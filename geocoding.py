@@ -1,38 +1,24 @@
-"""
-geocoding.py
-Live address search backed by the free Nominatim (OpenStreetMap) API.
-
-Nominatim's usage policy requires a descriptive User-Agent and asks that you
-don't hammer the endpoint with a request on every keystroke — the
-streamlit-searchbox component already debounces input for us, so normal
-typing speed stays well within the ~1 request/second guideline. For heavy
-production traffic, consider self-hosting Nominatim or upgrading to a paid
-geocoding provider (Google Places, LocationIQ, Mapbox).
-"""
-
 import requests
 
 NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
 HEADERS = {
-    # Nominatim requires a real, identifying User-Agent per their usage policy.
-    "User-Agent": "CosmicGuidanceBookingApp/1.0 (contact: your-email@example.com)"
+   
+    "User-Agent": "CosmicGuidanceBookingApp/1.0 (akashkrishna15521@gmail.com)"
 }
-
 
 def search_locations(searchterm: str):
     """
-    Query Nominatim for a place name and return a list of
-    (display_label, (lat, lon, display_name)) tuples, formatted for
-    streamlit-searchbox's `search_function` contract.
+    Query Nominatim for a place name in India and return search results.
     """
     if not searchterm or len(searchterm.strip()) < 3:
         return []
 
     params = {
-        "q": searchterm,
+        "q": f"{searchterm}, India",
         "format": "json",
         "addressdetails": 1,
         "limit": 6,
+        "countrycodes": "in" 
     }
 
     try:
@@ -47,8 +33,12 @@ def search_locations(searchterm: str):
     options = []
     for place in results:
         label = place.get("display_name", "")
-        lat = float(place["lat"])
-        lon = float(place["lon"])
-        options.append((label, (lat, lon, label)))
+       
+        try:
+            lat = float(place.get("lat", 0))
+            lon = float(place.get("lon", 0))
+            options.append((label, (lat, lon, label)))
+        except (TypeError, ValueError):
+            continue
 
     return options
